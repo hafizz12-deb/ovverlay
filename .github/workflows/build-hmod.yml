@@ -17,7 +17,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
 
       - name: Install cargo-horizon-mod
-        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+        env:
+          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+        # horizon-rust/horizon minta login saat di-clone dari runner,
+        # jadi tool diambil dari repo publik arismoko/horizon.
+        run: cargo install --locked --git https://github.com/arismoko/horizon cargo-horizon-mod
 
       - name: Create native mod project
         run: cargo horizon-mod new serverip --template native
