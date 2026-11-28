@@ -24,7 +24,8 @@ jobs:
         run: cargo install --locked --git https://github.com/arismoko/horizon cargo-horizon-mod
 
       - name: Create native mod project
-        run: cargo horizon-mod new serverip --template native
+        # Build 4dc6455 (15 Nov 2026): build terbaru di arismoko/horizon yang punya SDK
+        run: cargo horizon-mod new serverip --template native --horizon 4dc6455d4a6773224792eb1f121a9b939dff3170
 
       - name: Write overlay code
         working-directory: serverip
